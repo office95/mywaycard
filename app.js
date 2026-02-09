@@ -2821,3 +2821,32 @@ window.addEventListener("hashchange", () => {
   }
   setInterval(refreshProvidersFromSheets, 2000);
 })();
+
+/* ===== FORCE SHEETS SAVE (SINGLE SOURCE OF TRUTH) ===== */
+window.saveProviders = async function(list) {
+  try {
+    const res = await fetch("/api/sheets?entity=providers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: Array.isArray(list) ? list : [] }),
+      cache: "no-store"
+    });
+
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch { json = { ok:false, error:text }; }
+
+    if (!res.ok || !json.ok) {
+      console.error("❌ Sheets SAVE failed:", res.status, json);
+      alert("Speichern fehlgeschlagen: " + (json.error || res.status));
+      return;
+    }
+
+    console.log("✅ Sheets SAVE OK:", (list || []).length);
+  } catch (e) {
+    console.error("❌ Sheets SAVE exception:", e);
+    alert("Speichern fehlgeschlagen: " + e);
+  }
+};
+/* ===== END FORCE SHEETS SAVE ===== */
+
