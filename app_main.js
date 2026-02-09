@@ -1313,7 +1313,7 @@ function createAssignmentCell(provider) {
 function removeProvider(index) {
   const providers = getStoredProviders();
   providers.splice(index, 1);
-  saveProviders(providers).catch(console.error);
+  saveProviders(providers);
   if (editingProviderIndex === index) {
     endProviderEdit();
   }
@@ -2380,13 +2380,12 @@ function renderHierarchy() {
   renderDashboard();
 }
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const street = (data.get("street") || "").trim();
   const postal = (data.get("postal") || "").trim();
   const city = (data.get("city") || "").trim();
-  await saveProviders(providers).catch(console.error);
   const provider = {
     name: (data.get("name") || "").trim(),
     street,
@@ -2432,7 +2431,7 @@ form.addEventListener("submit", async (event) => {
 
   if (editingProviderIndex !== null && typeof providers[editingProviderIndex] !== "undefined") {
     providers[editingProviderIndex] = provider;
-    saveProviders(providers).catch(console.error);
+    saveProviders(providers);
     renderProviders();
     updateProviderSelectors();
     endProviderEdit({ keepNotice: true });
@@ -2440,38 +2439,22 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  await window.saveProviders(window.providers || providers);
- window.providers = window.providers || providers || [];
-  await window.saveProviders(window.providers);
-  await window.saveProviders(window.providers);
-  window.providers.unshift(provider);
-
-  await fetch("/api/sheets?entity=providers",{
-    method:"POST",
-    headers:{ "Content-Type":"application/json"},
-    body: JSON.stringify({ data: window.providers }),
-    cache:"no-store"
-  });
-
-  await window.saveProviders(window.providers);
-  providers = window.providers;
-await saveProviders(providers).catch(console.error);
-
-form.reset();
-resetProviderAssignments();
-populateStateList(countrySelect.value);
-showProviderNotice("Anbieter gespeichert.");
-renderProviders();
-updateProviderSelectors();
+  providers.unshift(provider);
+  saveProviders(providers);
+  form.reset();
+  resetProviderAssignments();
+  populateStateList(countrySelect.value);
+  showProviderNotice("Anbieter gespeichert.");
+  renderProviders();
+  updateProviderSelectors();
 });
-
 
 countrySelect.addEventListener("change", () => {
   populateStateList(countrySelect.value);
 });
 
 initPasswordGate();
-// seedDemoData();
+seedDemoData();
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2600,7 +2583,7 @@ if (providerRefreshButton) {
 
 if (seedDemoButton) {
   seedDemoButton.addEventListener("click", () => {
-    // seedDemoData(true);
+    seedDemoData(true);
     showProviderNotice("Demo-Daten geladen.");
   });
 }
@@ -2753,114 +2736,3 @@ window.addEventListener("hashchange", () => {
     switchView(resolved, { skipHash: true });
   }
 });
-
-/* ===================== WAYCONTROL: GOOGLE SHEETS SYNC (PROVIDERS) ===================== */
-(() => {
-  const SHEETS_API = "https://script.google.com/macros/s/AKfycbypbEonYxrB1Pf6CsQSkh02REYyaUiEGTrdf2DCw4BsGpTykHktep2PYxBnMpQ9tV45/exec";
-  const API_KEY = "a123a5553a431ggg";
-  const ENTITY = "providers";
-  const STORAGE_KEY = "providers";
-
-  async function sheetsGet() {
-    const url = `${SHEETS_API}?key=${encodeURIComponent(API_KEY)}&entity=${encodeURIComponent(ENTITY)}&t=${Date.now()}`;
-    const res = await fetch(url, { cache: "no-store" });
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "GET failed");
-    return Array.isArray(json.data) ? json.data : [];
-  }
-
-  async function sheetsPut(list) {
-    const res = await fetch(SHEETS_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: API_KEY, entity: ENTITY, data: list }),
-      cache: "no-store"
-    });
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "POST failed");
-  }
-
-  async function loadFromSheets() {
-    const list = await sheetsGet();
-    window.providers = list;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
-    if (typeof renderProviders === "function") renderProviders();
-    return list;
-  }
-
-  async function saveProvidersSheets(list) {
-    const clean = Array.isArray(list) ? list : [];
-    window.providers = clean;
-    await sheetsPut(clean);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch {}
-    console.log("✅ Sheets saved providers:", clean.length);
-  }
-
-  window.saveProviders = saveProvidersSheets;
-  try { saveProviders = saveProvidersSheets; } catch {}
-
-  setInterval(() => loadFromSheets().catch(()=>{}), 2000);
-
-  document.addEventListener("DOMContentLoaded", () => {
-    loadFromSheets().catch(()=>{});
-  });
-})();
- /* ===================== END GOOGLE SHEETS SYNC ===================== */
-
-
-/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
-(function(){
-  async function refreshProvidersFromSheets(){
-    try {
-      if (typeof sheetsGet === "function") {
-        const list = await sheetsGet("providers");
-        window.providers = Array.isArray(list) ? list : [];
-        if (typeof renderProviders === "function") renderProviders();
-      }
-    } catch (e) {}
-  }
-  setInterval(refreshProvidersFromSheets, 2000);
-})();
-
-/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
-(function(){
-  async function refreshProvidersFromSheets(){
-    try {
-      if (typeof sheetsGet === "function") {
-        const list = await sheetsGet("providers");
-        window.providers = Array.isArray(list) ? list : [];
-        if (typeof renderProviders === "function") renderProviders();
-      }
-    } catch (e) {}
-  }
-  setInterval(refreshProvidersFromSheets, 2000);
-})();
-
-/* ===== FORCE SHEETS SAVE (SINGLE SOURCE OF TRUTH) ===== */
-window.saveProviders = async function(list) {
-  try {
-    const res = await fetch("/api/sheets?entity=providers", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: Array.isArray(list) ? list : [] }),
-      cache: "no-store"
-    });
-
-    const text = await res.text();
-    let json;
-    try { json = JSON.parse(text); } catch { json = { ok:false, error:text }; }
-
-    if (!res.ok || !json.ok) {
-      console.error("❌ Sheets SAVE failed:", res.status, json);
-      alert("Speichern fehlgeschlagen: " + (json.error || res.status));
-      return;
-    }
-
-    console.log("✅ Sheets SAVE OK:", (list || []).length);
-  } catch (e) {
-    console.error("❌ Sheets SAVE exception:", e);
-    alert("Speichern fehlgeschlagen: " + e);
-  }
-};
-/* ===== END FORCE SHEETS SAVE ===== */
-
