@@ -2760,7 +2760,7 @@ async function loadFromFirebase() {
     window.providers = list;
 
     if (typeof renderProviders === "function") {
-      renderProviders(list);
+      renderProviders();
     }
 
   } catch(e) {
