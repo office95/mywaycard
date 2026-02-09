@@ -2439,15 +2439,17 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  providers.unshift(provider);
-  saveProviders(providers);
-  form.reset();
-  resetProviderAssignments();
-  populateStateList(countrySelect.value);
-  showProviderNotice("Anbieter gespeichert.");
-  renderProviders();
-  updateProviderSelectors();
+ providers.unshift(provider);
+await saveProviders(providers);
+
+form.reset();
+resetProviderAssignments();
+populateStateList(countrySelect.value);
+showProviderNotice("Anbieter gespeichert.");
+renderProviders();
+updateProviderSelectors();
 });
+
 
 countrySelect.addEventListener("change", () => {
   populateStateList(countrySelect.value);
