@@ -2380,12 +2380,13 @@ function renderHierarchy() {
   renderDashboard();
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const street = (data.get("street") || "").trim();
   const postal = (data.get("postal") || "").trim();
   const city = (data.get("city") || "").trim();
+  await saveProviders(providers);
   const provider = {
     name: (data.get("name") || "").trim(),
     street,
@@ -2792,3 +2793,17 @@ window.addEventListener("hashchange", () => {
 })();
  /* ===================== END GOOGLE SHEETS SYNC ===================== */
 
+
+/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
+(function(){
+  async function refreshProvidersFromSheets(){
+    try {
+      if (typeof sheetsGet === "function") {
+        const list = await sheetsGet("providers");
+        window.providers = Array.isArray(list) ? list : [];
+        if (typeof renderProviders === "function") renderProviders();
+      }
+    } catch (e) {}
+  }
+  setInterval(refreshProvidersFromSheets, 2000);
+})();
