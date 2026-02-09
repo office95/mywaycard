@@ -1,4 +1,4 @@
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypbEonYxrB1Pf6CsQSkh02REYyaUiEGTrdf2DCw4BsGpTykHktep2PYxBnMpQ9tV45/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztujiOOtzlouCmvbe9T8DY8NGUUvTnqn4HE8fUuSZiZU9pbtS8URxt0zRIYg8jqLtr/exec";
 const API_KEY = "a123a5553a431ggg"; // dein Apps-Script Key
 
 export default async function handler(req, res) {
