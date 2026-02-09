@@ -1,3 +1,46 @@
+console.log("WAYCONTROL VERSION v2 - " + new Date().toISOString());
+// --- Firebase Shared Providers (MUSS ganz oben stehen) ---
+const PROVIDERS_KEY = "providers";
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+
+// Spiegel: jeder localStorage write auf "providers" -> Firebase
+(function mirrorProvidersWritesToFirebase() {
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+    if (key === PROVIDERS_KEY) {
+      fetch(DB_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: value
+      }).catch((e) => console.error("Mirror->Firebase fehlgeschlagen:", e));
+    }
+  };
+})();
+
+// Beim Start: Firebase -> localStorage (einmalig, dann reload)
+(async function syncFromFirebaseOnce() {
+  try {
+    const res = await fetch(DB_URL);
+    const remote = await res.json();
+    if (remote == null) return;
+
+    const local = localStorage.getItem(PROVIDERS_KEY);
+    const localParsed = local ? JSON.parse(local) : null;
+
+    if (JSON.stringify(localParsed) !== JSON.stringify(remote) &&
+        sessionStorage.getItem("synced_once") !== "1") {
+      localStorage.setItem(PROVIDERS_KEY, JSON.stringify(remote));
+      sessionStorage.setItem("synced_once", "1");
+      window.location.reload();
+    }
+  } catch (err) {
+    console.error("Firebase Sync fehlgeschlagen:", err);
+  }
+})();
+
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/data.json";
+
 const countryStates = {
   "Deutschland": [
     "Baden-Württemberg",
@@ -140,7 +183,72 @@ const baseCategoryNames = [
 ];
 
 const storageKey = "providers";
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+
+// 1) Beim Start: Firebase -> localStorage (einmalig)
+// Immer beim Öffnen: Firebase = Wahrheit
+(async function alwaysSyncFromFirebase() {
+  try {
+    const res = await fetch(DB_URL);
+    const remote = await res.json();
+
+    if (remote) {
+      localStorage.setItem(storageKey, JSON.stringify(remote));
+    }
+
+  } catch (err) {
+    console.error("Firebase Sync fehlgeschlagen:", err);
+  }
+})();
+
+
+
+// 2) Jeder Save nach localStorage für "providers" wird automatisch nach Firebase gespiegelt
+(function mirrorProvidersWritesToFirebase() {
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+
+    try {
+      if (key === storageKey) {
+        fetch(DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: value
+        }).catch((e) => console.error("Mirror->Firebase fehlgeschlagen:", e));
+      }
+    } catch (e) {
+      console.error("Mirror Error:", e);
+    }
+  };
+})();
 const categoryStorageKey = "categoryTopics";
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+
+// Beim Start: Firebase -> localStorage synchronisieren (einmalig)
+(async function syncFromFirebaseOnce() {
+  try {
+    const res = await fetch(DB_URL);
+    const remote = await res.json();
+
+    if (remote == null) return; // Firebase leer -> nichts tun
+
+    const local = localStorage.getItem(storageKey);
+    const localParsed = local ? JSON.parse(local) : null;
+
+    const different = JSON.stringify(localParsed) !== JSON.stringify(remote);
+
+    if (different && sessionStorage.getItem("synced_once") !== "1") {
+      localStorage.setItem(storageKey, JSON.stringify(remote));
+      sessionStorage.setItem("synced_once", "1");
+      window.location.reload();
+    }
+  } catch (err) {
+    console.error("Firebase Sync fehlgeschlagen:", err);
+  }
+})();
+
 const viewMap = {
   providers: "providers-panel",
   "provider-overview": "provider-overview-panel",
@@ -169,7 +277,6 @@ let providerAssignments = [];
 const providerSubmitButton = form ? form.querySelector("button[type='submit']") : null;
 const providerCancelEdit = document.getElementById("provider-cancel-edit");
 const newProviderButton = document.getElementById("new-provider-button");
-const seedDemoButton = document.getElementById("seed-demo-data-button");
 const providerExportButton = document.getElementById("provider-export-button");
 const providerRefreshButton = document.getElementById("provider-refresh-button");
 const overviewNewProviderButton = document.getElementById("overview-new-provider-button");
@@ -273,10 +380,48 @@ function getStoredProviders() {
     return [];
   }
 }
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
 
-function saveProviders(list) {
+async function saveProviders(list) {
+  // wichtig: lokal speichern, damit deine App wie bisher funktioniert
   localStorage.setItem(storageKey, JSON.stringify(list));
+
+  // zusätzlich online speichern, damit andere PCs es sehen
+  try {
+    await fetch(DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(list)
+    });
+  } catch (err) {
+    console.error("Speichern fehlgeschlagen:", err);
+  }
 }
+
+
+}
+// 🔧 EINMALIG: beim Start lokalen Stand nach Firebase pushen
+(async function bootstrapIfEmpty() {
+  try {
+    const res = await fetch(DB_URL);
+    const remote = await res.json();
+
+    if (remote === null) {
+      const local = localStorage.getItem(storageKey);
+      if (local) {
+        await fetch(DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: local
+        });
+        console.log("Erster Upload zu Firebase fertig");
+      }
+    }
+  } catch (e) {
+    console.error("Bootstrap Fehler:", e);
+  }
+})();
+
 
 function populateCountryList() {
   countrySelect.innerHTML = "";
@@ -1364,35 +1509,6 @@ function ensureBaseCategories(forceReset = false) {
   localStorage.setItem(CATEGORY_BASE_VERSION_KEY, CATEGORY_BASE_VERSION.toString());
 }
 
-function seedDemoData(force = false) {
-  ensureBaseCategories(force);
-  const providers = getStoredProviders();
-  if (!force && providers.length) {
-    return;
-  }
-  const sampleProviders = baseCategoryNames.map((categoryName, index) => {
-    const statuses = ["offen", "inbearbeitung", "erledigt"];
-    return {
-      name: `Demo Anbieter ${index + 1}`,
-      street: `Demo Straße ${index + 1}`,
-      postal: `10${(index + 10).toString().slice(-3)}`,
-      city: "Wien",
-      country: "Österreich",
-      state: "Wien",
-      website: `https://demo-${index + 1}.example`,
-      status: statuses[index % statuses.length],
-      assignments: [
-        {
-          category: categoryName,
-          topic: "",
-          theme: ""
-        }
-      ]
-    };
-  });
-  saveProviders(sampleProviders);
-  refreshAfterSeed();
-}
 
 function showMessage(element, text) {
   if (!element) {
@@ -2212,18 +2328,14 @@ function renderHierarchy() {
       actions.appendChild(editButton);
       actions.appendChild(deleteButton);
       header.appendChild(actions);
-
       card.appendChild(header);
-
       const details = document.createElement("div");
       details.classList.add("hierarchy-details");
-
       const topicAreas = Array.isArray(category.topicAreas) ? category.topicAreas : [];
       const showAllTopics = !filterTerm || (category.name || "").toLowerCase().includes(filterTerm);
       const topicsToDisplay = showAllTopics
         ? topicAreas
         : topicAreas.filter((topic) => matchesTopicHierarchy(topic, filterTerm));
-
       if (!topicsToDisplay.length) {
         const helper = document.createElement("p");
         helper.classList.add("muted");
@@ -2275,13 +2387,11 @@ function renderHierarchy() {
               }
               const themeItem = document.createElement("div");
               themeItem.classList.add("hierarchy-theme");
-
               const themeHead = document.createElement("div");
               themeHead.classList.add("hierarchy-theme-head");
               const themeTitle = document.createElement("span");
               themeTitle.textContent = theme.name;
               themeHead.appendChild(themeTitle);
-
               const themeActions = document.createElement("div");
               themeActions.classList.add("hierarchy-actions");
               const editThemeButton = document.createElement("button");
@@ -2301,9 +2411,7 @@ function renderHierarchy() {
               themeActions.appendChild(editThemeButton);
               themeActions.appendChild(deleteThemeButton);
               themeHead.appendChild(themeActions);
-
               themeItem.appendChild(themeHead);
-
               const tagRow = document.createElement("div");
               tagRow.classList.add("hierarchy-tags");
               if (!theme.tags.length) {
@@ -2329,7 +2437,6 @@ function renderHierarchy() {
                 });
               }
               themeItem.appendChild(tagRow);
-
               const tagEditor = document.createElement("div");
               tagEditor.classList.add("hierarchy-tag-editor");
               const tagInput = document.createElement("input");
@@ -2355,17 +2462,14 @@ function renderHierarchy() {
               themeList.appendChild(themeItem);
             });
           }
-
           topicRow.appendChild(themeList);
           details.appendChild(topicRow);
         });
       }
-
       card.appendChild(details);
       hierarchyContainer.appendChild(card);
     });
   }
-
   if (categoryCount) {
     const totalText = categories.length === 1 ? "1 Kategorie" : `${categories.length} Kategorien`;
     if (filterTerm) {
@@ -2454,7 +2558,6 @@ countrySelect.addEventListener("change", () => {
 });
 
 initPasswordGate();
-seedDemoData();
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2578,13 +2681,6 @@ if (providerRefreshButton) {
   providerRefreshButton.addEventListener("click", () => {
     renderProviders();
     showProviderNotice("Liste aktualisiert.");
-  });
-}
-
-if (seedDemoButton) {
-  seedDemoButton.addEventListener("click", () => {
-    seedDemoData(true);
-    showProviderNotice("Demo-Daten geladen.");
   });
 }
 
