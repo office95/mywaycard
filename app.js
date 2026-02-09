@@ -2440,6 +2440,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  await window.saveProviders(window.providers || providers);
  window.providers = window.providers || providers || [];
   window.providers.unshift(provider);
   await window.saveProviders(window.providers);
