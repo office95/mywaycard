@@ -1978,9 +1978,3 @@ table tbody tr:hover {
 .dashboard-category-topic-chip-list {
   margin-top: 4px;
 }
-
-/* TEMP TEST: sidebar visible change */
-.sidebar, .side-nav, nav, aside {
-  width: 420px !important;
-  outline: 4px solid red !important;
-}
