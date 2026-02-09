@@ -44,17 +44,21 @@ Array.prototype.splice = function (...args) {
 
 
 /* ===== FIREBASE SAVE (STABIL) ===== */
+async /* ===== END SAVE ===== */
+
+
+/* ===== FIREBASE SAVE MASTER ===== */
 async function saveProviders(list) {
   const map = { _init: true };
-  list.forEach((p, i) => map[i] = p);
+  list.forEach((p,i)=>map[i]=p);
 
-  await fetch("https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers/list.json", {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
+  const resp = await fetch("https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers/list.json",{
+    method:"PUT",
+    headers:{ "Content-Type":"application/json" },
     body: JSON.stringify(map)
   });
 
-  console.log("🔥 FIREBASE GESPEICHERT", list.length);
+  console.log("🔥 FIREBASE SAVE", resp.status);
 }
-/* ===== END SAVE ===== */
+/* ===== END ===== */
 
