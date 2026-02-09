@@ -2441,7 +2441,7 @@ form.addEventListener("submit", (event) => {
 
   providers.unshift(provider);
 alert("DEBUG: SAVE TRIGGERED");
-await saveProviders(providers);
+saveProviders(providers);
 
   saveProviders(providers);
   form.reset();
