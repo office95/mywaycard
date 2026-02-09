@@ -2378,6 +2378,8 @@ form.addEventListener("submit", async (event) => {
   }
 
   providers.unshift(provider);
+  await saveProviders(providers);
+
   saveProviders(providers);
   form.reset();
   resetProviderAssignments();
