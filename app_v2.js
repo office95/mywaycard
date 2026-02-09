@@ -19,25 +19,31 @@ const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatab
 })();
 
 // Beim Start: Firebase -> localStorage (einmalig, dann reload)
-(async function syncFromFirebaseOnce() {
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+const storageKey = "providers";
+
+async function loadProvidersFromFirebase() {
   try {
     const res = await fetch(DB_URL);
-    const remote = await res.json();
-    if (remote == null) return;
+    const data = await res.json();
 
-    const local = localStorage.getItem(PROVIDERS_KEY);
-    const localParsed = local ? JSON.parse(local) : null;
-
-    if (JSON.stringify(localParsed) !== JSON.stringify(remote) &&
-        sessionStorage.getItem("synced_once") !== "1") {
-      localStorage.setItem(PROVIDERS_KEY, JSON.stringify(remote));
-      sessionStorage.setItem("synced_once", "1");
-      window.location.reload();
+    if (!data || !Array.isArray(data)) {
+      localStorage.setItem(storageKey, JSON.stringify([]));
+      return [];
     }
-  } catch (err) {
-    console.error("Firebase Sync fehlgeschlagen:", err);
+
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    return data;
+  } catch (e) {
+    console.error("Firebase load error", e);
+    return [];
   }
-})();
+}
+
+loadProvidersFromFirebase().then(() => {
+  renderProviders();
+});
+
 
 const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/data.json";
 
