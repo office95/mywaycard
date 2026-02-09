@@ -1,3 +1,8 @@
+const DB_BASE = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_PATH = "/providers/list.json";
+const DB_URL = DB_BASE + DB_PATH;
+const storageKey = "providers";
+
 const countryStates = {
   "Deutschland": [
     "Baden-Württemberg",
@@ -2454,7 +2459,7 @@ countrySelect.addEventListener("change", () => {
 });
 
 initPasswordGate();
-seedDemoData();
+// DEMO DISABLED
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2583,7 +2588,7 @@ if (providerRefreshButton) {
 
 if (seedDemoButton) {
   seedDemoButton.addEventListener("click", () => {
-    seedDemoData(true);
+    // DEMO DISABLED
     showProviderNotice("Demo-Daten geladen.");
   });
 }
@@ -2735,4 +2740,56 @@ window.addEventListener("hashchange", () => {
   if (resolved) {
     switchView(resolved, { skipHash: true });
   }
+});
+
+async function loadFromFirebase() {
+  try {
+    const res = await fetch(DB_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const data = await res.json();
+
+    let list = [];
+
+    if (data && typeof data === "object") {
+      list = Object.entries(data)
+        .filter(([k]) => k !== "_init")
+        .sort(([a],[b]) => Number(a) - Number(b))
+        .map(([,v]) => v);
+    }
+
+    localStorage.setItem(storageKey, JSON.stringify(list));
+    window.providers = list;
+
+    if (typeof renderProviders === "function") {
+      renderProviders(list);
+    }
+
+  } catch(e) {
+    console.log("Firebase load error", e);
+  }
+}
+
+async function saveProviders(list) {
+  const map = { _init: true };
+
+  list.forEach((p, i) => {
+    map[i] = p;
+  });
+
+  await fetch(DB_URL, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(map),
+    cache: "no-store"
+  });
+
+  localStorage.setItem(storageKey, JSON.stringify(list));
+}
+
+function startLiveSync() {
+  setInterval(loadFromFirebase, 2000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadFromFirebase();
+  startLiveSync();
 });
