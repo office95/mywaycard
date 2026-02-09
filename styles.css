@@ -234,7 +234,7 @@ body {
 
 .main-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 310px 1fr;
   gap: 32px;
   padding: 0 clamp(3vw, 3vw, 48px) 24px;
   flex: 1 1 auto;
@@ -265,8 +265,8 @@ body {
 }
 
 .sidebar {
-  width: 280px;
-  background: rgba(15, 23, 42, 0.95);
+  width: 310px;
+  background: #ec4899;
   color: #f8fafc;
   border-radius: 28px;
   padding: 32px 24px;
@@ -336,7 +336,7 @@ body {
 .sidebar {
   min-width: 220px;
   max-width: 240px;
-  background: rgba(15, 23, 42, 0.9);
+  background: #ec4899;
   color: #f8fafc;
   border-radius: 28px;
   padding: 32px 24px;
