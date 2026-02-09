@@ -1,40 +1,38 @@
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztujiOOtzlouCmvbe9T8DY8NGUUvTnqn4HE8fUuSZiZU9pbtS8URxt0zRIYg8jqLtr/exec";
-const API_KEY = "a123a5553a431ggg"; // dein Apps-Script Key
-
 export default async function handler(req, res) {
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbztujiOOtzlouCmvbe9T8DY8NGUUvTnqn4HE8fUuSZiZU9pbtS8URxt0zRIYg8jqLtr/exec";
+  const API_KEY = "a123a5553a431ggg";
+
+  const entity = (req.query.entity || "").toString();
+  if (!entity) {
+    res.status(400).json({ ok:false, error:"missing entity" });
+    return;
+  }
+
+  const url = `${GAS_URL}?key=${encodeURIComponent(API_KEY)}&entity=${encodeURIComponent(entity)}`;
+
   try {
-    const entity = String(req.query.entity || "");
-    if (!entity) return res.status(400).json({ ok: false, error: "missing_entity" });
-
-    // GET -> Apps Script GET
     if (req.method === "GET") {
-      const url = `${SCRIPT_URL}?key=${encodeURIComponent(API_KEY)}&entity=${encodeURIComponent(entity)}&t=${Date.now()}`;
-      const r = await fetch(url, { cache: "no-store" });
+      const r = await fetch(url, { headers: { "Accept": "application/json" }, cache: "no-store" });
       const text = await r.text();
-      res.setHeader("Cache-Control", "no-store");
-      res.status(200).send(text);
+      res.status(r.status).setHeader("Content-Type", "application/json").send(text);
       return;
     }
 
-    // POST -> Apps Script POST
     if (req.method === "POST") {
-      const body = req.body || {};
-      const data = Array.isArray(body.data) ? body.data : [];
-
-      const r = await fetch(SCRIPT_URL, {
+      const body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
+      const r = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: API_KEY, entity, data })
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body
       });
-
       const text = await r.text();
-      res.setHeader("Cache-Control", "no-store");
-      res.status(200).send(text);
+      res.status(r.status).setHeader("Content-Type", "application/json").send(text);
       return;
     }
 
-    res.status(405).json({ ok: false, error: "method_not_allowed" });
+    res.setHeader("Allow", "GET, POST");
+    res.status(405).json({ ok:false, error:"method not allowed" });
   } catch (e) {
-    res.status(500).json({ ok: false, error: String(e) });
+    res.status(500).json({ ok:false, error:String(e) });
   }
 }
