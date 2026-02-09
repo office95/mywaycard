@@ -2563,18 +2563,39 @@ countrySelect.addEventListener("change", () => {
   populateStateList(countrySelect.value);
 });
 
-initPasswordGate();
-populateCountryList();
-populateDashboardCountryOptions();
-renderProviders();
-updateSelectors();
-renderHierarchy();
-renderProviderAssignments();
-endProviderEdit();
-updateFooterTime();
-setInterval(updateFooterTime, 60 * 1000);
-renderDashboard();
-setGapTab("top");
+async function initApp() {
+  initPasswordGate();
+
+  // 🔥 IMMER zuerst Firebase laden (Firebase = Wahrheit)
+  try {
+    const res = await fetch(DB_URL);
+    const remote = await res.json();
+
+    // Wenn Firebase leer ist -> setze lokal bewusst auf leere Liste
+    if (!Array.isArray(remote)) {
+      localStorage.setItem(storageKey, JSON.stringify([]));
+    } else {
+      localStorage.setItem(storageKey, JSON.stringify(remote));
+    }
+  } catch (e) {
+    console.error("Firebase load failed:", e);
+    // wenn Laden fehlschlägt, zumindest nicht Demo erzwingen
+    // (wir lassen dann den aktuellen localStorage-Stand)
+  }
+
+  // erst JETZT UI aufbauen
+  populateCountryList();
+  populateDashboardCountryOptions();
+  renderProviders();
+  updateSelectors();
+  renderHierarchy();
+  renderProviderAssignments();
+  endProviderEdit();
+  updateFooterTime();
+}
+
+initApp();
+
 
 if (categoryForm) {
   categoryForm.addEventListener("submit", (event) => {
