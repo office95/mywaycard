@@ -1364,7 +1364,6 @@ function ensureBaseCategories(forceReset = false) {
   localStorage.setItem(CATEGORY_BASE_VERSION_KEY, CATEGORY_BASE_VERSION.toString());
 }
 
-function seedDemoData(force = false) {
   ensureBaseCategories(force);
   const providers = getStoredProviders();
   if (!force && providers.length) {
@@ -2454,7 +2453,6 @@ countrySelect.addEventListener("change", () => {
 });
 
 initPasswordGate();
-seedDemoData();
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2583,7 +2581,6 @@ if (providerRefreshButton) {
 
 if (seedDemoButton) {
   seedDemoButton.addEventListener("click", () => {
-    seedDemoData(true);
     showProviderNotice("Demo-Daten geladen.");
   });
 }
