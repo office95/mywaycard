@@ -2445,6 +2445,14 @@ form.addEventListener("submit", async (event) => {
   await window.saveProviders(window.providers);
   await window.saveProviders(window.providers);
   window.providers.unshift(provider);
+
+  await fetch("/api/sheets?entity=providers",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ data: window.providers }),
+    cache:"no-store"
+  });
+
   await window.saveProviders(window.providers);
   providers = window.providers;
 await saveProviders(providers).catch(console.error);
