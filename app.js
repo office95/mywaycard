@@ -2706,12 +2706,13 @@ async function saveProviders(list) {
     map[i] = p;
   });
 
-  await fetch(DB_URL, {
+  const resp = await fetch(DB_URL, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(map),
     cache: "no-store"
   });
+  if (!resp.ok) { throw new Error("SAVE FAILED " + resp.status); }
 
   localStorage.setItem(storageKey, JSON.stringify(list));
 }
