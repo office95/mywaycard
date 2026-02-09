@@ -1,7 +1,7 @@
 console.log("WAYCONTROL VERSION v2 - " + new Date().toISOString());
 // --- Firebase Shared Providers (MUSS ganz oben stehen) ---
 const PROVIDERS_KEY = "providers";
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers/list.json";
 
 // Spiegel: jeder localStorage write auf "providers" -> Firebase
 (function mirrorProvidersWritesToFirebase() {
@@ -19,7 +19,7 @@ const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatab
 })();
 
 // Beim Start: Firebase -> localStorage (einmalig, dann reload)
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+// DUPLICATE: const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
 const storageKey = "providers";
 
 async function loadProvidersFromFirebase() {
@@ -45,7 +45,7 @@ loadProvidersFromFirebase().then(() => {
 });
 
 
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/data.json";
+// DUPLICATE: const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/data.json";
 
 const countryStates = {
   "Deutschland": [
@@ -189,7 +189,7 @@ const baseCategoryNames = [
 ];
 
 const storageKey = "providers";
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+// DUPLICATE: const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
 
 // 1) Beim Start: Firebase -> localStorage (einmalig)
 // Immer beim Öffnen: Firebase = Wahrheit
@@ -230,7 +230,7 @@ const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatab
   };
 })();
 const categoryStorageKey = "categoryTopics";
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+// DUPLICATE: const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
 
 // Beim Start: Firebase -> localStorage synchronisieren (einmalig)
 (async function syncFromFirebaseOnce() {
@@ -386,7 +386,7 @@ function getStoredProviders() {
     return [];
   }
 }
-const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
+// DUPLICATE: const DB_URL = "https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers.json";
 
 async function saveProviders(list) {
   // wichtig: lokal speichern, damit deine App wie bisher funktioniert
