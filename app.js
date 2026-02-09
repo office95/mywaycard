@@ -42,3 +42,19 @@ Array.prototype.splice = function (...args) {
 };
 /* ===== END GLOBAL SAVE HOOK ===== */
 
+
+/* ===== FIREBASE SAVE (STABIL) ===== */
+async function saveProviders(list) {
+  const map = { _init: true };
+  list.forEach((p, i) => map[i] = p);
+
+  await fetch("https://waycontrol-ad6b6-default-rtdb.europe-west1.firebasedatabase.app/providers/list.json", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(map)
+  });
+
+  console.log("🔥 FIREBASE GESPEICHERT", list.length);
+}
+/* ===== END SAVE ===== */
+
