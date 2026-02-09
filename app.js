@@ -2316,7 +2316,7 @@ function renderHierarchy() {
   renderDashboard();
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const street = (data.get("street") || "").trim();
@@ -2370,7 +2370,9 @@ form.addEventListener("submit", (event) => {
     saveProviders(providers);
     renderProviders();
     updateProviderSelectors();
-    endProviderEdit({ keepNotice: true });
+    endProviderEdit({ keepNotice: true 
+  await saveProviders(providers);
+});
     showProviderNotice("Anbieter aktualisiert.");
     return;
   }
