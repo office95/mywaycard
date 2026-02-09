@@ -2454,7 +2454,7 @@ countrySelect.addEventListener("change", () => {
 });
 
 initPasswordGate();
-seedDemoData();
+// seedDemoData();
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2583,7 +2583,7 @@ if (providerRefreshButton) {
 
 if (seedDemoButton) {
   seedDemoButton.addEventListener("click", () => {
-    seedDemoData(true);
+    // seedDemoData(true);
     showProviderNotice("Demo-Daten geladen.");
   });
 }
