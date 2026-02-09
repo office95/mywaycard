@@ -1313,7 +1313,7 @@ function createAssignmentCell(provider) {
 function removeProvider(index) {
   const providers = getStoredProviders();
   providers.splice(index, 1);
-  saveProviders(providers);
+  saveProviders(providers).catch(console.error);
   if (editingProviderIndex === index) {
     endProviderEdit();
   }
@@ -2386,7 +2386,7 @@ form.addEventListener("submit", async (event) => {
   const street = (data.get("street") || "").trim();
   const postal = (data.get("postal") || "").trim();
   const city = (data.get("city") || "").trim();
-  await saveProviders(providers);
+  await saveProviders(providers).catch(console.error);
   const provider = {
     name: (data.get("name") || "").trim(),
     street,
@@ -2432,7 +2432,7 @@ form.addEventListener("submit", async (event) => {
 
   if (editingProviderIndex !== null && typeof providers[editingProviderIndex] !== "undefined") {
     providers[editingProviderIndex] = provider;
-    saveProviders(providers);
+    saveProviders(providers).catch(console.error);
     renderProviders();
     updateProviderSelectors();
     endProviderEdit({ keepNotice: true });
@@ -2441,7 +2441,7 @@ form.addEventListener("submit", async (event) => {
   }
 
  providers.unshift(provider);
-await saveProviders(providers);
+await saveProviders(providers).catch(console.error);
 
 form.reset();
 resetProviderAssignments();
@@ -2793,6 +2793,20 @@ window.addEventListener("hashchange", () => {
 })();
  /* ===================== END GOOGLE SHEETS SYNC ===================== */
 
+
+/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
+(function(){
+  async function refreshProvidersFromSheets(){
+    try {
+      if (typeof sheetsGet === "function") {
+        const list = await sheetsGet("providers");
+        window.providers = Array.isArray(list) ? list : [];
+        if (typeof renderProviders === "function") renderProviders();
+      }
+    } catch (e) {}
+  }
+  setInterval(refreshProvidersFromSheets, 2000);
+})();
 
 /* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
 (function(){
