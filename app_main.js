@@ -55,62 +55,383 @@ const countryStates = {
     "Zug",
     "Zürich"
   ],
-  "USA": [
-    "Alabama",
-    "Alaska",
-    "Arizona",
-    "Arkansas",
-    "Kalifornien",
-    "Colorado",
-    "Connecticut",
-    "Delaware",
-    "Florida",
-    "Georgia",
-    "Hawaii",
-    "Idaho",
-    "Illinois",
-    "Indiana",
-    "Iowa",
-    "Kansas",
-    "Kentucky",
-    "Louisiana",
-    "Maine",
-    "Maryland",
-    "Massachusetts",
-    "Michigan",
-    "Minnesota",
-    "Mississippi",
-    "Missouri",
+  "Frankreich": [
+    "Île-de-France",
+    "Auvergne-Rhône-Alpes",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France",
+    "Grand Est",
+    "Bretagne",
+    "Normandie",
+    "Pays de la Loire",
+    "Centre-Val de Loire",
+    "Bourgogne-Franche-Comté",
+    "Corsica"
+  ],
+  "Spanien": [
+    "Andalusien",
+    "Aragón",
+    "Asturien",
+    "Balearen",
+    "Baskenland",
+    "Kanarische Inseln",
+    "Kantabrien",
+    "Katalonien",
+    "Extremadura",
+    "Galicien",
+    "Kastilien-La Mancha",
+    "Kastilien und León",
+    "Madrid",
+    "Murcia",
+    "Navarra",
+    "La Rioja",
+    "Valencia",
+    "Ceuta",
+    "Melilla"
+  ],
+  "Italien": [
+    "Abruzzen",
+    "Apulien",
+    "Basilikata",
+    "Calabria",
+    "Emilia-Romagna",
+    "Friuli-Venezia Giulia",
+    "Kampanien",
+    "Lazio",
+    "Liguria",
+    "Lombardei",
+    "Marken",
+    "Molise",
+    "Piemont",
+    "Sardinien",
+    "Sizilien",
+    "Toskana",
+    "Trentino-Südtirol",
+    "Umbrien",
+    "Venetien",
+    "Valle d'Aosta"
+  ],
+  "Niederlande": [
+    "Drenthe",
+    "Flevoland",
+    "Friesland",
+    "Gelderland",
+    "Groningen",
+    "Limburg",
+    "Nord-Brabant",
+    "Nordholland",
+    "Overijssel",
+    "Südholland",
+    "Utrecht",
+    "Zeeland"
+  ],
+  "Belgien": [
+    "Antwerpen",
+    "Brabant Flamand",
+    "Brabant Wallon",
+    "Brüssel-Hauptstadt",
+    "Flandern",
+    "Hennegau",
+    "Liege",
+    "Luxemburg (Belgien)",
+    "Namur",
+    "Ostflandern",
+    "Wallonien",
+    "Westflandern"
+  ],
+  "Portugal": [
+    "Nord",
+    "Zentrum",
+    "Lissabon",
+    "Alentejo",
+    "Algarve",
+    "Madeira",
+    "Azoren"
+  ],
+  "Schweden": [
+    "Stockholms län",
+    "Västra Götalands län",
+    "Skåne län",
+    "Östergötlands län",
+    "Uppsala län",
+    "Värmlands län",
+    "Gävleborgs län",
+    "Jämtlands län",
+    "Dalarnas län",
+    "Västmanlands län",
+    "Blekinge län",
+    "Kalmar län",
+    "Jönköpings län",
+    "Hallands län",
+    "Västernorrlands län",
+    "Norrbottens län",
+    "Västerbottens län",
+    "Kronobergs län",
+    "Södermanlands län",
+    "Gotlands län",
+    "Örebro län"
+  ],
+  "Polen": [
+    "Masowien",
+    "Kleinpolen",
+    "Schlesien",
+    "Großpolen",
+    "Woiwodschaft Pommern",
+    "Woiwodschaft Westpommern",
+    "Woiwodschaft Kujawien-Pommern",
+    "Woiwodschaft Łódź",
+    "Woiwodschaft Ermland-Masuren",
+    "Woiwodschaft Podlachien",
+    "Woiwodschaft Lublin",
+    "Woiwodschaft Podkarpackie",
+    "Woiwodschaft Heiligkreuz",
+    "Woiwodschaft Lubusz",
+    "Woiwodschaft Opole",
+    "Woiwodschaft Warmia-Masuren"
+  ],
+  "Dänemark": [
+    "Hovedstaden",
+    "Sjælland",
+    "Syddanmark",
+    "Midtjylland",
+    "Nordjylland"
+  ],
+  "Finnland": [
+    "Uusimaa",
+    "Varsinais-Suomi",
+    "Satakunta",
+    "Kanta-Häme",
+    "Pirkanmaa",
+    "Pohjois-Pohjanmaa",
+    "Keski-Suomi",
+    "Etelä-Pohjanmaa",
+    "Pohjanmaa",
+    "Kymenlaakso",
+    "Etelä-Savo",
+    "Pohjois-Savo",
+    "Päijät-Häme",
+    "Kainuu",
+    "Åland",
+    "Lappi",
+    "Kymenlaakso Süd",
+    "Lappland"
+  ],
+  "Norwegen": [
+    "Oslo",
+    "Innlandet",
+    "Viken",
+    "Vestfold og Telemark",
+    "Agder",
+    "Rogaland",
+    "Vestland",
+    "Møre og Romsdal",
+    "Trøndelag",
+    "Nordland",
+    "Troms og Finnmark"
+  ],
+  "Irland": ["Leinster", "Munster", "Connacht", "Ulster"],
+  "Tschechien": [
+    "Praha",
+    "Středočeský kraj",
+    "Jihočeský kraj",
+    "Plzeňský kraj",
+    "Karlovarský kraj",
+    "Ústecký kraj",
+    "Liberecký kraj",
+    "Královéhradecký kraj",
+    "Pardubický kraj",
+    "Vysočina",
+    "Olomoucký kraj",
+    "Moravskoslezský kraj",
+    "Jihomoravský kraj",
+    "Zlínský kraj"
+  ],
+  "Ungarn": [
+    "Budapest",
+    "Pest",
+    "Komárom-Esztergom",
+    "Fejér",
+    "Győr-Moson-Sopron",
+    "Vas",
+    "Zala",
+    "Veszprém",
+    "Baranya",
+    "Somogy",
+    "Tolna",
+    "Szabolcs-Szatmár-Bereg",
+    "Borsod-Abaúj-Zemplén",
+    "Heves",
+    "Nógrád",
+    "Jász-Nagykun-Szolnok",
+    "Bács-Kiskun",
+    "Békés",
+    "Hajdú-Bihar",
+    "Csongrád-Csanád"
+  ],
+  "Griechenland": [
+    "Attika",
+    "Zentralmakedonien",
+    "Kreta",
+    "Westgriechenland",
+    "Epirus",
+    "Ionische Inseln",
+    "Thessalien",
+    "Mittelgriechenland",
+    "Peloponnes",
+    "Westmakedonien",
+    "Östliche Makedonien und Thrakien",
+    "Nördliche Ägäis",
+    "Südliche Ägäis"
+  ],
+  "Luxemburg": ["Luxemburg"],
+  "Slowakei": [
+    "Bratislavský kraj",
+    "Trenčiansky kraj",
+    "Nitriansky kraj",
+    "Trnavský kraj",
+    "Žilinský kraj",
+    "Banskobystrický kraj",
+    "Prešovský kraj",
+    "Košický kraj"
+  ],
+  "Slowenien": [
+    "Osrednjeslovenska",
+    "Gorenjska",
+    "Koroška",
+    "Pomurska",
+    "Jugovzhodna Slovenija",
+    "Zasavska",
+    "Posavska",
+    "Primorsko-notranjska",
+    "Goriška",
+    "Obalno-kraška"
+  ],
+  "Estland": ["Harju", "Tartu", "Pärnu", "Ida-Viru", "Viljandi", "Lääne-Viru", "Raplamaa"],
+  "Lettland": ["Riga", "Kurzeme", "Vidzeme", "Latgale", "Zemgale"],
+  "Litauen": ["Vilnius", "Kaunas", "Klaipėda", "Šiauliai", "Panevėžys", "Utena", "Alytus", "Marijampolė", "Telšiai"],
+  "Malta": ["Northern Harbour", "Southern Harbour", "Western District", "Gozo", "Comino"],
+  "Zypern": ["Lefkosia", "Larnaka", "Ammochostos", "Lemesos", "Pafos"],
+  "Island": [
+    "Höfuðborgarsvæði",
+    "Suðurnes",
+    "Vesturland",
+    "Vestfirðir",
+    "Norðurland eystra",
+    "Norðurland vestra",
+    "Austurland",
+    "Suðurland"
+  ],
+  "Kroatien": [
+    "Grad Zagreb",
+    "Zagrebačka",
+    "Krapinsko-zagorska",
+    "Sisačko-moslavačka",
+    "Karlovačka",
+    "Varaždinska",
+    "Koprivničko-križevačka",
+    "Bjelovarsko-bilogorska",
+    "Primorsko-goranska",
+    "Ličko-senjska",
+    "Virovitičko-podravska",
+    "Požeško-slavonska",
+    "Brod-Posavina",
+    "Zadarska",
+    "Osječko-baranjska",
+    "Šibensko-kninska",
+    "Vukovarsko-srijemska",
+    "Splitsko-dalmatinska",
+    "Istarska",
+    "Dubrovačko-neretvanska"
+  ],
+  "Rumänien": [
+    "Alba",
+    "Arad",
+    "Argeș",
+    "Bacău",
+    "Bihor",
+    "Bistrița-Năsăud",
+    "Botoșani",
+    "Brașov",
+    "Brăila",
+    "București",
+    "Buzău",
+    "Caraș-Severin",
+    "Cluj",
+    "Constanța",
+    "Covasna",
+    "Dâmbovița",
+    "Dolj",
+    "Galați",
+    "Giurgiu",
+    "Gorj",
+    "Harghita",
+    "Hunedoara",
+    "Ialomița",
+    "Iași",
+    "Ilfov",
+    "Maramureș",
+    "Mehedinți",
+    "Mureș",
+    "Neamț",
+    "Olt",
+    "Prahova",
+    "Sălaj",
+    "Satu Mare",
+    "Sibiu",
+    "Suceava",
+    "Teleorman",
+    "Timiș",
+    "Tulcea",
+    "Vâlcea",
+    "Vaslui",
+    "Vrancea"
+  ],
+  "Bulgarien": [
+    "Blagoewgrad",
+    "Burgas",
+    "Chaskowo",
+    "Dobritsch",
+    "Gabrowo",
+    "Haskowo",
+    "Kirowo",
+    "Kjustendil",
+    "Loveč",
     "Montana",
-    "Nebraska",
-    "Nevada",
-    "New Hampshire",
-    "New Jersey",
-    "New Mexico",
-    "New York",
-    "North Carolina",
-    "North Dakota",
-    "Ohio",
-    "Oklahoma",
-    "Oregon",
-    "Pennsylvania",
-    "Rhode Island",
-    "South Carolina",
-    "South Dakota",
-    "Tennessee",
-    "Texas",
-    "Utah",
-    "Vermont",
-    "Virginia",
-    "Washington",
-    "West Virginia",
-    "Wisconsin",
-    "Wyoming"
-  ]
+    "Pazardschik",
+    "Pernik",
+    "Pleven",
+    "Plowdiw",
+    "Russe",
+    "Sofia",
+    "Sofia-Okraj",
+    "Stara Sagora",
+    "Targovischte",
+    "Weliko Tarnowo",
+    "Warna",
+    "Widin",
+    "Wratza",
+    "Chirpan"
+  ],
+  "Serbien": ["Beograd", "Vojvodina", "Šumadija und Westserbien", "Südostserbien", "Zentralserbien"],
+  "Bosnien und Herzegowina": ["Bosnien", "Herzegowina"],
+  "Montenegro": ["Montenegro"],
+  "Nordmazedonien": ["Nordmazedonien"],
+  "Albanien": ["Albanien"],
+  "Kosovo": ["Kosovo"],
+  "Liechtenstein": ["Liechtenstein"],
+  "Andorra": ["Andorra"],
+  "San Marino": ["San Marino"],
+  "Vatikanstadt": ["Vatikanstadt"]
 };
 
 const countrySelect = document.getElementById("country-select");
 const stateSelect = document.getElementById("state-select");
+const stateMultiDisplay = document.querySelector(".state-multi");
+const stateOptionsList = document.querySelector(".state-options");
+const stateChipsContainer = document.querySelector(".state-chips");
+const statePlaceholder = document.querySelector(".state-placeholder");
 const form = document.getElementById("provider-form");
 const heroTitleElement = document.getElementById("hero-title");
 const tableBody = document.querySelector("#provider-table tbody");
@@ -159,6 +480,9 @@ const heroTitleMap = {
 const PROVIDER_TARGET_COUNT = 500;
 const PASSWORD_GATE_STORAGE_KEY = "waycontrolUnlocked";
 const PASSWORD_GATE_SECRET = "WayControlLink2026";
+let selectedStates = [];
+
+const DEFAULT_COUNTRY = "Österreich";
 
 const providerCategorySelect = document.getElementById("provider-category-select");
 const providerTopicSelect = document.getElementById("provider-topic-select");
@@ -170,7 +494,6 @@ const providerSubmitButton = form ? form.querySelector("button[type='submit']") 
 const providerCancelEdit = document.getElementById("provider-cancel-edit");
 const newProviderButton = document.getElementById("new-provider-button");
 const seedDemoButton = document.getElementById("seed-demo-data-button");
-const providerExportButton = document.getElementById("provider-export-button");
 const providerRefreshButton = document.getElementById("provider-refresh-button");
 const overviewNewProviderButton = document.getElementById("overview-new-provider-button");
 const categoryFocusButton = document.getElementById("focus-category-button");
@@ -190,7 +513,6 @@ const dashboardGapSummary = document.getElementById("dashboard-gap-summary");
 const dashboardCountrySelect = document.getElementById("dashboard-country-select");
 const dashboardRefreshButton = document.getElementById("dashboard-refresh-button");
 const dashboardTopFlopCard = document.getElementById("dashboard-top-flop");
-const providerSearchInput = document.getElementById("provider-search");
 const passwordGate = document.getElementById("password-gate");
 const passwordGateForm = document.getElementById("password-gate-form");
 const passwordGateInput = document.getElementById("password-gate-input");
@@ -200,7 +522,7 @@ const dashboardTabs = document.querySelectorAll(".dashboard-tab");
 const dashboardPanes = document.querySelectorAll(".dashboard-pane");
 const dashboardGapCategorySelect = document.getElementById("dashboard-gap-category-select");
 const dashboardCategoryStateMatrix = document.getElementById("dashboard-category-state-matrix");
-let providerSearchTerm = "";
+let overviewSearchTerm = "";
 let hierarchySearchTerm = "";
 let editingProviderIndex = null;
 let providerMessageTimer = null;
@@ -278,6 +600,15 @@ function saveProviders(list) {
   localStorage.setItem(storageKey, JSON.stringify(list));
 }
 
+function selectDefaultCountry() {
+  const defaultCountry = countrySelect.dataset.defaultCountry || DEFAULT_COUNTRY;
+  const initialCountry = countryStates[defaultCountry] ? defaultCountry : Object.keys(countryStates)[0];
+  if (initialCountry) {
+    countrySelect.value = initialCountry;
+    populateStateList(initialCountry);
+  }
+}
+
 function populateCountryList() {
   countrySelect.innerHTML = "";
   Object.keys(countryStates).forEach((country) => {
@@ -286,30 +617,91 @@ function populateCountryList() {
     option.textContent = country;
     countrySelect.appendChild(option);
   });
-  countrySelect.value = "Österreich";
-  populateStateList("Österreich");
+  selectDefaultCountry();
 }
 
-function populateStateList(country) {
+function populateStateList(country, preselected = []) {
   const states = countryStates[country] || [];
-  stateSelect.innerHTML = "";
-
-  if (!states.length) {
-    const fallback = document.createElement("option");
-    fallback.value = "";
-    fallback.textContent = "Keine Bundesländer verfügbar";
-    stateSelect.appendChild(fallback);
-    stateSelect.disabled = true;
+  if (!stateOptionsList) {
     return;
   }
+  stateOptionsList.innerHTML = "";
 
-  states.forEach((stateName) => {
-    const option = document.createElement("option");
-    option.value = stateName;
-    option.textContent = stateName;
-    stateSelect.appendChild(option);
+  if (!states.length) {
+    const placeholder = document.createElement("li");
+    placeholder.textContent = "Keine Bundesländer verfügbar";
+    placeholder.classList.add("is-disabled");
+    stateOptionsList.appendChild(placeholder);
+  } else {
+    states.forEach((stateName) => {
+      const optionItem = document.createElement("li");
+      optionItem.classList.add("state-option-tag");
+      optionItem.dataset.value = stateName;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.classList.add("state-option-button");
+      button.dataset.value = stateName;
+      button.innerHTML = `<span>${stateName}</span><span aria-hidden="true">✓</span>`;
+      optionItem.appendChild(button);
+      stateOptionsList.appendChild(optionItem);
+    });
+  }
+
+  setSelectedStates(preselected);
+  closeStateDropdown();
+}
+
+function setSelectedStates(states) {
+  selectedStates = Array.from(new Set((states || []).filter(Boolean)));
+  updateStateSelection();
+}
+
+function updateStateSelection() {
+  stateChipsContainer.innerHTML = "";
+  selectedStates.forEach((stateName) => {
+    const chip = document.createElement("span");
+    chip.className = "state-option-chip";
+    chip.textContent = stateName;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Bundesland entfernen: ${stateName}`);
+    remove.textContent = "×";
+    remove.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleStateSelection(stateName);
+    });
+    chip.appendChild(remove);
+    stateChipsContainer.appendChild(chip);
   });
-  stateSelect.disabled = false;
+  statePlaceholder.style.display = selectedStates.length ? "none" : "block";
+  stateSelect.value = selectedStates.join("; ");
+  stateOptionsList.querySelectorAll("li").forEach((item) => {
+    const value = item.dataset.value;
+    if (!value) {
+      return;
+    }
+    item.classList.toggle("is-selected", selectedStates.includes(value));
+  });
+}
+
+function toggleStateSelection(stateName) {
+  const index = selectedStates.indexOf(stateName);
+  if (index === -1) {
+    selectedStates.push(stateName);
+  } else {
+    selectedStates.splice(index, 1);
+  }
+  updateStateSelection();
+}
+
+function closeStateDropdown() {
+  stateOptionsList.classList.remove("is-open");
+  stateMultiDisplay?.setAttribute("aria-expanded", "false");
+}
+
+function toggleStateDropdown() {
+  const isOpen = stateOptionsList.classList.toggle("is-open");
+  stateMultiDisplay?.setAttribute("aria-expanded", isOpen ? "true" : "false");
 }
 
 function updateFooterTime() {
@@ -1225,7 +1617,6 @@ function renderProviders() {
     });
 
     row.appendChild(createCell(provider.name));
-    row.appendChild(createCell(formatAddress(provider)));
     row.appendChild(createCell(provider.country));
     row.appendChild(createCell(provider.state));
 
@@ -1235,25 +1626,6 @@ function renderProviders() {
 
     const assignmentCell = createAssignmentCell(provider);
     row.appendChild(assignmentCell);
-
-    const websiteCell = document.createElement("td");
-    if (provider.website) {
-      const link = document.createElement("a");
-      link.href = provider.website;
-      let label = provider.website;
-      try {
-        label = new URL(provider.website).hostname;
-      } catch (error) {
-        // leave raw value
-      }
-      link.textContent = label;
-      link.target = "_blank";
-      link.rel = "noreferrer";
-      websiteCell.appendChild(link);
-    } else {
-      websiteCell.textContent = "–";
-    }
-    row.appendChild(websiteCell);
 
     const actionCell = document.createElement("td");
     const actionGroup = document.createElement("div");
@@ -1313,7 +1685,7 @@ function createAssignmentCell(provider) {
 function removeProvider(index) {
   const providers = getStoredProviders();
   providers.splice(index, 1);
-  saveProviders(providers);
+  saveProviders(providers).catch(console.error);
   if (editingProviderIndex === index) {
     endProviderEdit();
   }
@@ -1470,44 +1842,19 @@ function getProviderAssignments(provider) {
 }
 
 function matchesProviderSearchTerm(provider) {
-  if (!providerSearchTerm) {
-    return true;
-  }
-  const term = providerSearchTerm.trim().toLowerCase();
+  const term = (overviewSearchTerm || "").trim().toLowerCase();
   if (!term) {
     return true;
   }
-  const searchParts = [
-    provider.name,
-    provider.street,
-    provider.postal,
-    provider.city,
-    provider.address,
-    provider.country,
-    provider.state,
-    provider.status,
-    provider.website
-  ]
+  const searchParts = [provider.name, provider.status, provider.state, provider.city]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
-  const assignmentText = getProviderAssignments(provider)
-    .map((assignment) => formatAssignmentLabel(assignment))
-    .join(" ")
-    .toLowerCase();
-  return `${searchParts} ${assignmentText}`.includes(term);
+  return searchParts.includes(term);
 }
 
-function handleProviderSearchInput(event) {
-  providerSearchTerm = event.target?.value || "";
-  renderProviders();
-}
-
-function resetProviderSearch() {
-  providerSearchTerm = "";
-  if (providerSearchInput) {
-    providerSearchInput.value = "";
-  }
+function handleOverviewSearchInput(event) {
+  overviewSearchTerm = event.target?.value || "";
   renderProviders();
 }
 
@@ -1618,10 +1965,11 @@ function populateProviderFormForEditing(provider) {
   }
   if (provider.country) {
     countrySelect.value = provider.country;
-    populateStateList(provider.country);
-  }
-  if (provider.state) {
-    stateSelect.value = provider.state;
+    const parsedStates = (provider.state || "")
+      .split(";")
+      .map((stateName) => stateName.trim())
+      .filter(Boolean);
+    populateStateList(provider.country, parsedStates);
   }
 }
 
@@ -1673,7 +2021,7 @@ function endProviderEdit(options = {}) {
   }
   form.reset();
   resetProviderAssignments();
-  populateStateList(countrySelect.value);
+  selectDefaultCountry();
   updateProviderSelectors();
   if (!options.keepNotice) {
     showProviderNotice("");
@@ -2380,19 +2728,20 @@ function renderHierarchy() {
   renderDashboard();
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const street = (data.get("street") || "").trim();
   const postal = (data.get("postal") || "").trim();
   const city = (data.get("city") || "").trim();
+  await saveProviders(providers).catch(console.error);
   const provider = {
     name: (data.get("name") || "").trim(),
     street,
     postal,
     city,
     country: data.get("country"),
-    state: (data.get("state") || "").trim(),
+    state: selectedStates.join("; "),
     website: (data.get("website") || "").trim(),
     status: data.get("status")
   };
@@ -2400,7 +2749,7 @@ form.addEventListener("submit", (event) => {
   if (
     !provider.name ||
     !provider.country ||
-    (!provider.state && !stateSelect.disabled) ||
+    !provider.state ||
     !street ||
     !postal ||
     !city
@@ -2431,7 +2780,7 @@ form.addEventListener("submit", (event) => {
 
   if (editingProviderIndex !== null && typeof providers[editingProviderIndex] !== "undefined") {
     providers[editingProviderIndex] = provider;
-    saveProviders(providers);
+    saveProviders(providers).catch(console.error);
     renderProviders();
     updateProviderSelectors();
     endProviderEdit({ keepNotice: true });
@@ -2439,22 +2788,38 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  providers.unshift(provider);
-  saveProviders(providers);
-  form.reset();
-  resetProviderAssignments();
-  populateStateList(countrySelect.value);
-  showProviderNotice("Anbieter gespeichert.");
-  renderProviders();
-  updateProviderSelectors();
+  await window.saveProviders(window.providers || providers);
+ window.providers = window.providers || providers || [];
+  await window.saveProviders(window.providers);
+  await window.saveProviders(window.providers);
+  window.providers.unshift(provider);
+
+  await fetch("/api/sheets?entity=providers",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body: JSON.stringify({ data: window.providers }),
+    cache:"no-store"
+  });
+
+  await window.saveProviders(window.providers);
+  providers = window.providers;
+await saveProviders(providers).catch(console.error);
+
+form.reset();
+resetProviderAssignments();
+populateStateList(countrySelect.value);
+showProviderNotice("Anbieter gespeichert.");
+renderProviders();
+updateProviderSelectors();
 });
+
 
 countrySelect.addEventListener("change", () => {
   populateStateList(countrySelect.value);
 });
 
 initPasswordGate();
-seedDemoData();
+// seedDemoData();
 populateCountryList();
 populateDashboardCountryOptions();
 renderProviders();
@@ -2566,14 +2931,6 @@ if (newProviderButton) {
   });
 }
 
-if (providerExportButton) {
-  providerExportButton.addEventListener("click", async () => {
-    const payload = JSON.stringify(getStoredProviders(), null, 2);
-    const success = await copyToClipboard(payload, "Anbieterliste");
-    showProviderNotice(success ? "Anbieterliste kopiert." : "Kopie abgebrochen.");
-  });
-}
-
 if (providerRefreshButton) {
   providerRefreshButton.addEventListener("click", () => {
     renderProviders();
@@ -2583,7 +2940,7 @@ if (providerRefreshButton) {
 
 if (seedDemoButton) {
   seedDemoButton.addEventListener("click", () => {
-    seedDemoData(true);
+    // seedDemoData(true);
     showProviderNotice("Demo-Daten geladen.");
   });
 }
@@ -2596,17 +2953,52 @@ if (overviewNewProviderButton) {
   });
 }
 
-if (providerSearchInput) {
-  providerSearchInput.addEventListener("input", handleProviderSearchInput);
-  providerSearchInput.addEventListener("search", handleProviderSearchInput);
-  providerSearchInput.addEventListener("keydown", (event) => {
+if (overviewSearchInput) {
+  overviewSearchInput.addEventListener("input", handleOverviewSearchInput);
+  overviewSearchInput.addEventListener("search", handleOverviewSearchInput);
+  overviewSearchInput.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      resetProviderSearch();
+      overviewSearchInput.value = "";
+      handleOverviewSearchInput({ target: overviewSearchInput });
     }
   });
 }
 
+if (stateMultiDisplay && stateOptionsList) {
+  stateMultiDisplay.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleStateDropdown();
+  });
+  stateMultiDisplay.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      toggleStateDropdown();
+    }
+    if (event.key === "Escape") {
+      closeStateDropdown();
+    }
+  });
 
+  stateOptionsList.addEventListener("click", (event) => {
+    const option = event.target.closest("li");
+    if (!option || !option.dataset.value) {
+      return;
+    }
+    toggleStateSelection(option.dataset.value);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      stateOptionsList.classList.contains("is-open") &&
+      !stateMultiDisplay.contains(event.target) &&
+      !stateOptionsList.contains(event.target)
+    ) {
+      closeStateDropdown();
+    }
+  });
+}
+
+ 
 if (gapTabButtons.length) {
   gapTabButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -2736,3 +3128,113 @@ window.addEventListener("hashchange", () => {
     switchView(resolved, { skipHash: true });
   }
 });
+
+/* ===================== WAYCONTROL: GOOGLE SHEETS SYNC (PROVIDERS) ===================== */
+(() => {
+  const SHEETS_API = "https://script.google.com/macros/s/AKfycbypbEonYxrB1Pf6CsQSkh02REYyaUiEGTrdf2DCw4BsGpTykHktep2PYxBnMpQ9tV45/exec";
+  const API_KEY = "a123a5553a431ggg";
+  const ENTITY = "providers";
+  const STORAGE_KEY = "providers";
+
+  async function sheetsGet() {
+    const url = `${SHEETS_API}?key=${encodeURIComponent(API_KEY)}&entity=${encodeURIComponent(ENTITY)}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: "no-store" });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "GET failed");
+    return Array.isArray(json.data) ? json.data : [];
+  }
+
+  async function sheetsPut(list) {
+    const res = await fetch(SHEETS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: API_KEY, entity: ENTITY, data: list }),
+      cache: "no-store"
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "POST failed");
+  }
+
+  async function loadFromSheets() {
+    const list = await sheetsGet();
+    window.providers = list;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    if (typeof renderProviders === "function") renderProviders();
+    return list;
+  }
+
+  async function saveProvidersSheets(list) {
+    const clean = Array.isArray(list) ? list : [];
+    window.providers = clean;
+    await sheetsPut(clean);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch {}
+    console.log("✅ Sheets saved providers:", clean.length);
+  }
+
+  window.saveProviders = saveProvidersSheets;
+  try { saveProviders = saveProvidersSheets; } catch {}
+
+  setInterval(() => loadFromSheets().catch(()=>{}), 2000);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadFromSheets().catch(()=>{});
+  });
+})();
+ /* ===================== END GOOGLE SHEETS SYNC ===================== */
+
+
+/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
+(function(){
+  async function refreshProvidersFromSheets(){
+    try {
+      if (typeof sheetsGet === "function") {
+        const list = await sheetsGet("providers");
+        window.providers = Array.isArray(list) ? list : [];
+        if (typeof renderProviders === "function") renderProviders();
+      }
+    } catch (e) {}
+  }
+  setInterval(refreshProvidersFromSheets, 2000);
+})();
+
+/* ===== LIVE SYNC: reload from Sheets every 2s (single truth) ===== */
+(function(){
+  async function refreshProvidersFromSheets(){
+    try {
+      if (typeof sheetsGet === "function") {
+        const list = await sheetsGet("providers");
+        window.providers = Array.isArray(list) ? list : [];
+        if (typeof renderProviders === "function") renderProviders();
+      }
+    } catch (e) {}
+  }
+  setInterval(refreshProvidersFromSheets, 2000);
+})();
+
+/* ===== FORCE SHEETS SAVE (SINGLE SOURCE OF TRUTH) ===== */
+window.saveProviders = async function(list) {
+  try {
+    const res = await fetch("/api/sheets?entity=providers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: Array.isArray(list) ? list : [] }),
+      cache: "no-store"
+    });
+
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch { json = { ok:false, error:text }; }
+
+    if (!res.ok || !json.ok) {
+      console.error("❌ Sheets SAVE failed:", res.status, json);
+      alert("Speichern fehlgeschlagen: " + (json.error || res.status));
+      return;
+    }
+
+    console.log("✅ Sheets SAVE OK:", (list || []).length);
+  } catch (e) {
+    console.error("❌ Sheets SAVE exception:", e);
+    alert("Speichern fehlgeschlagen: " + e);
+  }
+};
+/* ===== END FORCE SHEETS SAVE ===== */

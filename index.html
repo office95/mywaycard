@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WAY Control · Anbieter & Kategorien</title>
-  <link rel="stylesheet" href="styles.css?v=1770623663" />
+  <link rel="stylesheet" href="styles.css?v=1770755000" />
 </head>
 <body>
   <div id="password-gate" class="password-gate" aria-live="polite">
@@ -25,12 +25,6 @@
     <header class="hero" aria-labelledby="hero-title">
       <div class="hero-titles">
         <h1 id="hero-title">Anbieter erfassen</h1>
-      </div>
-      <div class="hero-search">
-        <label>
-          <span>Suche</span>
-          <input id="provider-search" type="search" placeholder="Name, Kategorie oder Thema" autocomplete="off" />
-        </label>
       </div>
     </header>
   </div>
@@ -57,7 +51,6 @@
         <div class="panel">
           <div class="panel-toolbar">
             <button type="button" id="new-provider-button" class="ghost panel-btn">Neuen Anbieter anlegen</button>
-            <button type="button" id="provider-export-button" class="ghost panel-btn">Anbieter exportieren</button>
           </div>
           <div class="panel-body">
             <div class="grid-two">
@@ -85,11 +78,17 @@
                 </div>
                 <label>
                   Land
-                  <select name="country" id="country-select" required></select>
+                  <select name="country" id="country-select" data-default-country="Österreich" required></select>
                 </label>
-                <label>
+                <label class="state-multi-label">
                   Bundesland
-                  <select name="state" id="state-select" required></select>
+                  <div class="state-multi" tabindex="0" role="combobox" aria-haspopup="listbox" aria-controls="state-select-options" aria-expanded="false">
+                    <div class="state-chips" aria-live="polite"></div>
+                    <span class="state-placeholder">Bundesland wählen</span>
+                    <span class="state-arrow" aria-hidden="true">▾</span>
+                  </div>
+                  <ul id="state-select-options" class="state-options" role="listbox" aria-multiselectable="true"></ul>
+                  <input type="hidden" name="state" id="state-select" required />
                 </label>
                 <label>
                   Status
@@ -154,6 +153,10 @@
               <h2>Anbieter Übersicht</h2>
               <p class="panel-subtitle">Reduzierte Übersicht mit Bearbeiten-/Löschen-Funktionen und Statuschips.</p>
             </div>
+            <label class="overview-search-label">
+              <span class="visually-hidden">Filter</span>
+              <input id="overview-search" type="search" placeholder="Nach Name, Status, Bundesland" autocomplete="off" />
+            </label>
           </div>
           <div class="table-wrapper">
             <p class="table-hint">Zeile oder „Bearbeiten“ klicken, um einen Eintrag zu öffnen.</p>
@@ -161,17 +164,15 @@
               <thead>
                 <tr>
                   <th>Name</th>
-                  <th>Adresse</th>
                   <th>Land</th>
                   <th>Bundesland</th>
                   <th>Status</th>
                   <th>Zuordnungen</th>
-                  <th>Website</th>
                   <th>Aktion</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td colspan="8" class="empty">Noch keine Anbieter angelegt.</td></tr>
+                <tr><td colspan="6" class="empty">Noch keine Anbieter angelegt.</td></tr>
               </tbody>
             </table>
           </div>
@@ -428,6 +429,6 @@
   <footer class="footer">
     <p>MyWayCard.com · <span id="footer-time">-</span></p>
   </footer>
-<script src="app_main.js?v=1770603920"></script>
+<script src="app_main.js?v=1770743333"></script>
 </body>
 </html>
